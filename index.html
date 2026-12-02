@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Sol Apps creates practical Android applications for everyday life. Discover What I Do Today, a daily activity and time tracker.">
+
+    <meta name="theme-color" content="#101827">
+
+    <title>Sol Apps | Practical Apps for Everyday Life</title>
+
+    <style>
+        :root {
+            --background: #101827;
+            --surface: #172235;
+            --surface-light: #1e2c42;
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --text: #f8fafc;
+            --muted: #bac8da;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(16, 24, 39, 0.96);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .brand span {
+            color: var(--primary-light);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        nav a:hover {
+            color: var(--primary-light);
+        }
+
+        .hero {
+            padding: 95px 0 105px;
+            background:
+                radial-gradient(
+                    ellipse at 80% 20%,
+                    rgba(37, 99, 235, 0.22),
+                    transparent 45%
+                );
+        }
+
+        .eyebrow {
+            color: var(--primary-light);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 760px;
+            margin: 20px 0;
+            font-size: clamp(38px, 7vw, 64px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 13px 25px;
+            border-radius: 7px;
+            margin-top: 22px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: #2563eb;
+        }
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            font-size: 29px;
+            margin: 0 0 10px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .app-card {
+            display: grid;
+            grid-template-columns: 125px 1fr;
+            gap: 28px;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        .app-icon {
+            width: 115px;
+            height: 115px;
+            border-radius: 22px;
+            object-fit: contain;
+            background: var(--surface-light);
+        }
+
+        .app-card h3 {
+            font-size: 23px;
+            margin: 0 0 5px;
+        }
+
+        .app-category {
+            color: var(--primary-light);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .app-description {
+            color: var(--muted);
+            margin: 12px 0;
+        }
+
+        .about {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-content {
+            max-width: 760px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+        }
+
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .contact-card a {
+            color: var(--primary-light);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+                justify-content: center;
+                padding: 18px 0;
+            }
+
+            nav {
+                gap: 16px;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .app-card {
+                grid-template-columns: 1fr;
+            }
+
+            .app-icon {
+                width: 90px;
+                height: 90px;
+            }
+
+            section {
+                padding: 48px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a class="brand" href="#home">
+            SOL APPS<span>.</span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#apps">Our App</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="eyebrow">Independent Android Developer</div>
+
+            <h1>
+                Technology for
+                <span style="color:#60a5fa;">everyday life.</span>
+            </h1>
+
+            <p>
+                Sol Apps creates practical Android applications
+                designed to make everyday tasks simpler,
+                more organised and more manageable.
+            </p>
+
+            <a class="button" href="#apps">
+                Explore Our App
+            </a>
+        </div>
+    </section>
+
+    <section id="apps">
+        <div class="container">
+
+            <div class="eyebrow">What We Offer</div>
+
+            <h2 class="section-title">Our Application</h2>
+
+            <p class="section-subtitle">
+                Practical tools designed for everyday users.
+            </p>
+
+            <article class="app-card">
+
+                <!-- Replace this source with your actual app icon
+                     if you upload it to this repository. -->
+
+                <div class="app-icon"
+                     style="display:flex;align-items:center;
+                            justify-content:center;font-size:35px;
+                            font-weight:bold;color:#60a5fa;">
+                    WD
+                </div>
+
+                <div>
+                    <div class="app-category">
+                        DAILY ACTIVITY &amp; TIME TRACKER
+                    </div>
+
+                    <h3>What I Do Today</h3>
+
+                    <p class="app-description">
+                        Ever wondered where your time goes?
+
+                        Record daily activities, organise
+                        them into categories and groups,
+                        and review how you spend your day
+                        through visual summaries and pie charts.
+                    </p>
+
+                    <a class="button"
+                       href="https://play.google.com/store/apps/details?id=com.sol.whatidotoday"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Get it on Google Play
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container about-content">
+
+            <div class="eyebrow">Who We Are</div>
+
+            <h2 class="section-title">About Sol Apps</h2>
+
+            <p>
+                Sol Apps is an independent Android development
+                brand focused on creating useful and
+                straightforward applications for everyday life.
+            </p>
+
+            <p>
+                Our aim is to build practical tools with
+                clear interfaces and meaningful features,
+                helping people manage everyday activities
+                more conveniently.
+            </p>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+
+            <div class="eyebrow">Get in Touch</div>
+
+            <h2 class="section-title">Contact Us</h2>
+
+            <div class="contact-card">
+                <p>
+                    For questions, feedback or privacy-related
+                    enquiries, please contact:
+                </p>
+
+                <p>
+                    <strong>Developer:</strong> Sol Lim
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <a href="mailto:LightSoulL33@hotmail.com">
+                        LightSoulL33@hotmail.com
+                    </a>
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-content">
+
+        <div>
+            &copy; 2026 Sol Apps. All rights reserved.
+        </div>
+
+        <div class="footer-links">
+            <a href="https://tommax86.github.io/sol-app-privacy/whatidotoday/">
+                Privacy Policy
+            </a>
+
+            <a href="https://tommax86.github.io/sol-app-privacy/whatidotoday/delete-account.html">
+                Account Deletion
+            </a>
+
+            <a href="app-ads.txt">Advertising Disclosure</a>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
