@@ -6,7 +6,7 @@
   <meta name="description" content="Sol Apps creates practical Android apps for everyday life. Discover What I Do Today, a daily activity and time tracker.">
   <meta name="theme-color" content="#0b1220">
   <title>Sol Apps | Useful Technology for Everyday Life</title>
-  <link rel="icon" type="image/webp" href="what-i-do-today-icon.webp">
+  <link id="app-favicon" rel="icon" type="image/webp" href="">
   <style>
     :root {
       color-scheme: dark;
@@ -20,8 +20,10 @@
       --cyan: #67d8e8;
       --max: 1120px;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       background:
@@ -32,110 +34,416 @@
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
     }
+
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
-    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
     .site-header {
-      position: sticky; top: 0; z-index: 10;
+      position: sticky;
+      top: 0;
+      z-index: 10;
       background: rgba(11, 18, 32, .82);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(18px);
     }
+
     .nav {
-      min-height: 78px; display: flex; align-items: center;
-      justify-content: space-between; gap: 28px;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
     }
-    .brand { font-size: 1.08rem; font-weight: 850; letter-spacing: .14em; }
+
+    .brand {
+      font-size: 1.08rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+    }
+
     .brand span { color: var(--blue); }
-    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: .92rem; }
-    .nav-links a:hover, .footer-links a:hover { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .nav-links a:hover,
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
     .hero { padding: 104px 0 86px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); align-items: center; gap: 65px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr);
+      align-items: center;
+      gap: 65px;
+    }
+
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      color: var(--cyan); font-size: .76rem; font-weight: 750;
-      letter-spacing: .16em; text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
-    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
-    h1 { margin: 22px 0 20px; max-width: 720px; font-size: clamp(2.8rem, 6.2vw, 5.1rem); line-height: 1.04; letter-spacing: -.055em; }
-    .gradient-text { background: linear-gradient(100deg, #8ab8ff 5%, #6be0e8 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero-copy { max-width: 650px; color: var(--muted); font-size: clamp(1.04rem, 1.8vw, 1.2rem); }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1 {
+      margin: 22px 0 20px;
+      max-width: 720px;
+      font-size: clamp(2.8rem, 6.2vw, 5.1rem);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #8ab8ff 5%, #6be0e8 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
     .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 49px; padding: 0 22px; border-radius: 12px;
-      font-weight: 750; font-size: .94rem; transition: transform .18s ease, background .18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 49px;
+      padding: 0 22px;
+      border-radius: 12px;
+      font-weight: 750;
+      font-size: .94rem;
+      transition: transform .18s ease, background .18s ease;
     }
+
     .button:hover { transform: translateY(-2px); }
-    .button-primary { color: #071323; background: linear-gradient(105deg, #8ab8ff, #67d8e8); box-shadow: 0 12px 30px rgba(79, 153, 229, .2); }
-    .button-secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.025); }
-    .hero-art {
-      min-height: 330px; display: grid; place-items: center; position: relative;
-      border: 1px solid var(--line); border-radius: 30px;
-      background: linear-gradient(145deg, rgba(35, 62, 98, .55), rgba(17, 29, 48, .74));
-      box-shadow: 0 28px 80px rgba(0,0,0,.24); overflow: hidden;
+
+    .button-primary {
+      color: #071323;
+      background: linear-gradient(105deg, #8ab8ff, #67d8e8);
+      box-shadow: 0 12px 30px rgba(79, 153, 229, .2);
     }
-    .hero-art::before, .hero-art::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); }
-    .hero-art::before { width: 230px; height: 230px; background: rgba(70, 143, 255, .16); top: -90px; right: -60px; }
-    .hero-art::after { width: 190px; height: 190px; background: rgba(65, 208, 217, .12); bottom: -80px; left: -60px; }
-    .hero-mark { position: relative; z-index: 1; text-align: center; }
-    .hero-mark img { display: block; width: 148px; height: 148px; object-fit: contain; border-radius: 30px; margin: 0 auto 17px; box-shadow: 0 18px 48px rgba(0,0,0,.3); }
-    .hero-mark strong { display: block; font-size: 1.15rem; }
-    .hero-mark span { color: var(--muted); font-size: .86rem; }
+
+    .button-secondary {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.025);
+    }
+
+    .hero-art {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(35, 62, 98, .55), rgba(17, 29, 48, .74));
+      box-shadow: 0 28px 80px rgba(0,0,0,.24);
+      overflow: hidden;
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    .hero-art::before {
+      width: 230px;
+      height: 230px;
+      background: rgba(70, 143, 255, .16);
+      top: -90px;
+      right: -60px;
+    }
+
+    .hero-art::after {
+      width: 190px;
+      height: 190px;
+      background: rgba(65, 208, 217, .12);
+      bottom: -80px;
+      left: -60px;
+    }
+
+    .hero-mark {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .hero-mark img {
+      display: block;
+      width: 148px;
+      height: 148px;
+      object-fit: contain;
+      border-radius: 30px;
+      margin: 0 auto 17px;
+      box-shadow: 0 18px 48px rgba(0,0,0,.3);
+    }
+
+    .hero-mark strong {
+      display: block;
+      font-size: 1.15rem;
+    }
+
+    .hero-mark span {
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
     section { padding: 78px 0; }
-    .section-heading { max-width: 680px; margin-bottom: 30px; }
-    h2 { margin: 12px 0 9px; font-size: clamp(1.9rem, 3.5vw, 2.65rem); line-height: 1.15; letter-spacing: -.035em; }
-    .section-intro { margin: 0; color: var(--muted); }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin: 12px 0 9px;
+      font-size: clamp(1.9rem, 3.5vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+    }
+
     .app-panel {
-      display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; align-items: center;
-      padding: clamp(24px, 4vw, 42px); border: 1px solid var(--line); border-radius: 24px;
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
       background: linear-gradient(130deg, rgba(25, 43, 68, .96), rgba(15, 27, 45, .96));
       box-shadow: 0 24px 70px rgba(0,0,0,.16);
     }
-    .app-icon { width: 140px; height: 140px; object-fit: contain; border-radius: 28px; box-shadow: 0 12px 35px rgba(0,0,0,.28); }
-    .app-label { color: var(--cyan); font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-    .app-panel h3 { margin: 7px 0 8px; font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.03em; }
-    .app-copy { max-width: 720px; margin: 0; color: var(--muted); }
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+
+    .app-icon {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      border-radius: 28px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.28);
+    }
+
+    .app-label {
+      color: var(--cyan);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .app-panel h3 {
+      margin: 7px 0 8px;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      letter-spacing: -.03em;
+    }
+
+    .app-copy {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
     .feature {
-      padding: 24px; border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
       background: rgba(17, 29, 48, .72);
     }
-    .feature-symbol { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: var(--cyan); background: rgba(103,216,232,.1); font-size: 1.12rem; font-weight: 800; }
-    .feature h3 { margin: 15px 0 6px; font-size: 1.04rem; }
-    .feature p { margin: 0; color: var(--muted); font-size: .92rem; }
-    .about-section { border-block: 1px solid var(--line); background: rgba(17, 29, 48, .55); }
-    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; align-items: start; }
-    .about-copy { max-width: 720px; color: var(--muted); }
-    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 30px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-    .contact-card p { margin: 4px 0 0; color: var(--muted); }
-    .contact-email { color: var(--cyan); font-weight: 700; overflow-wrap: anywhere; }
-    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+
+    .feature-symbol {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--cyan);
+      background: rgba(103,216,232,.1);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .feature h3 {
+      margin: 15px 0 6px;
+      font-size: 1.04rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .about-section {
+      border-block: 1px solid var(--line);
+      background: rgba(17, 29, 48, .55);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 65px;
+      align-items: start;
+    }
+
+    .about-copy {
+      max-width: 720px;
+      color: var(--muted);
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 26px 30px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .contact-card p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .contact-email {
+      color: var(--cyan);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
     @media (max-width: 760px) {
       .hero { padding: 72px 0 55px; }
-      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 34px; }
+
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+
       .hero-art { min-height: 270px; }
       .features { grid-template-columns: 1fr; }
       .about-grid { gap: 12px; }
     }
+
     @media (max-width: 560px) {
       .wrap { width: min(var(--max), calc(100% - 32px)); }
-      .nav { min-height: 70px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; padding: 10px 0; }
-      .nav-links { width: 100%; gap: 19px; font-size: .84rem; }
-      .app-panel { grid-template-columns: 1fr; gap: 22px; }
-      .app-icon { width: 108px; height: 108px; }
-      .contact-card { align-items: flex-start; flex-direction: column; }
+
+      .nav {
+        min-height: 70px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 19px;
+        font-size: .84rem;
+      }
+
+      .app-panel {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .app-icon {
+        width: 108px;
+        height: 108px;
+      }
+
+      .contact-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       section { padding: 58px 0; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
   </style>
 </head>
 <body>
+
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="Sol Apps home">SOL APPS<span>.</span></a>
+
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#app">Our App</a>
@@ -150,16 +458,31 @@
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow">Independent Android Developer</div>
-          <h1>Useful technology for <span class="gradient-text">everyday life.</span></h1>
-          <p class="hero-copy">Sol Apps creates practical Android applications designed to make everyday tasks simpler, more organised and easier to understand.</p>
+
+          <h1>
+            Useful technology for
+            <span class="gradient-text">everyday life.</span>
+          </h1>
+
+          <p class="hero-copy">
+            Sol Apps creates practical Android applications designed to make
+            everyday tasks simpler, more organised and easier to understand.
+          </p>
+
           <div class="actions">
-            <a class="button button-primary" href="#app">Explore What I Do Today <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="#about">About Sol Apps</a>
+            <a class="button button-primary" href="#app">
+              Explore What I Do Today <span aria-hidden="true">→</span>
+            </a>
+
+            <a class="button button-secondary" href="#about">
+              About Sol Apps
+            </a>
           </div>
         </div>
+
         <div class="hero-art" aria-label="What I Do Today app">
           <div class="hero-mark">
-            <img src="what-i-do-today-icon.webp" alt="What I Do Today app icon">
+            <img class="embedded-app-icon" src="" alt="What I Do Today app icon">
             <strong>What I Do Today</strong>
             <span>Daily Activity &amp; Time Tracker</span>
           </div>
@@ -171,35 +494,64 @@
       <div class="wrap">
         <div class="section-heading">
           <div class="eyebrow">Featured Application</div>
+
           <h2>Make your time easier to understand.</h2>
-          <p class="section-intro">A simple way to record your day and see how your time is spent.</p>
+
+          <p class="section-intro">
+            A simple way to record your day and see how your time is spent.
+          </p>
         </div>
+
         <article class="app-panel">
-          <img class="app-icon" src="what-i-do-today-icon.webp" alt="What I Do Today app icon">
+          <img class="app-icon embedded-app-icon" src="" alt="What I Do Today app icon">
+
           <div>
             <div class="app-label">Daily Activity &amp; Time Tracker</div>
+
             <h3>What I Do Today</h3>
-            <p class="app-copy">Record daily activities and the time spent on them. Organise activities into categories and groups, then review your day with visual summaries and pie charts—including a view of unclassified time.</p>
+
+            <p class="app-copy">
+              Record daily activities and the time spent on them.
+              Organise activities into categories and groups, then review
+              your day with visual summaries and pie charts—including a
+              view of unclassified time.
+            </p>
+
             <div class="actions">
-              <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.sol.whatidotoday" target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a>
+              <a
+                class="button button-primary"
+                href="https://play.google.com/store/apps/details?id=com.sol.whatidotoday"
+                target="_blank"
+                rel="noopener noreferrer">
+                Get it on Google Play <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </article>
+
         <div class="features" aria-label="App highlights">
           <div class="feature">
             <div class="feature-symbol" aria-hidden="true">✎</div>
             <h3>Record your day</h3>
-            <p>Keep a clear record of activities and the time you spend on them.</p>
+            <p>
+              Keep a clear record of activities and the time you spend on them.
+            </p>
           </div>
+
           <div class="feature">
             <div class="feature-symbol" aria-hidden="true">◷</div>
             <h3>Understand your time</h3>
-            <p>Use daily summaries and pie charts to see how your day is divided.</p>
+            <p>
+              Use daily summaries and pie charts to see how your day is divided.
+            </p>
           </div>
+
           <div class="feature">
             <div class="feature-symbol" aria-hidden="true">▦</div>
             <h3>Stay organised</h3>
-            <p>Arrange activities into categories and groups that suit your routine.</p>
+            <p>
+              Arrange activities into categories and groups that suit your routine.
+            </p>
           </div>
         </div>
       </div>
@@ -211,9 +563,19 @@
           <div class="eyebrow">Who We Are</div>
           <h2>About Sol Apps</h2>
         </div>
+
         <div class="about-copy">
-          <p>Sol Apps is an independent Android development brand focused on creating useful and straightforward applications for everyday life.</p>
-          <p>The goal is to build practical tools with clear interfaces and meaningful features—apps that help people manage everyday activities more conveniently.</p>
+          <p>
+            Sol Apps is an independent Android development brand focused
+            on creating useful and straightforward applications for
+            everyday life.
+          </p>
+
+          <p>
+            The goal is to build practical tools with clear interfaces
+            and meaningful features—apps that help people manage everyday
+            activities more conveniently.
+          </p>
         </div>
       </div>
     </section>
@@ -223,14 +585,21 @@
         <div class="section-heading">
           <div class="eyebrow">Get in Touch</div>
           <h2>Questions or feedback?</h2>
-          <p class="section-intro">For app support, feedback or privacy-related enquiries, please get in touch.</p>
+          <p class="section-intro">
+            For app support, feedback or privacy-related enquiries,
+            please get in touch.
+          </p>
         </div>
+
         <div class="contact-card">
           <div>
             <strong>Sol Apps</strong>
             <p>Independent Android developer</p>
           </div>
-          <a class="contact-email" href="mailto:LightSoulL33@hotmail.com">LightSoulL33@hotmail.com</a>
+
+          <a class="contact-email" href="mailto:LightSoulL33@hotmail.com">
+            LightSoulL33@hotmail.com
+          </a>
         </div>
       </div>
     </section>
@@ -239,12 +608,44 @@
   <footer>
     <div class="wrap footer-inner">
       <div>&copy; 2026 Sol Apps. All rights reserved.</div>
+
       <nav class="footer-links" aria-label="Policies and disclosures">
-        <a href="https://tommax86.github.io/sol-app-privacy/whatidotoday/">Privacy Policy</a>
-        <a href="https://tommax86.github.io/sol-app-privacy/whatidotoday/delete-account.html">Account Deletion</a>
+        <a href="https://tommax86.github.io/sol-app-privacy/whatidotoday/">
+          Privacy Policy
+        </a>
+
+        <a href="https://tommax86.github.io/sol-app-privacy/whatidotoday/delete-account.html">
+          Account Deletion
+        </a>
+
         <a href="app-ads.txt">Advertising Disclosure</a>
       </nav>
     </div>
   </footer>
+
+  <script>
+    // Your actual app icon is embedded below.
+    // No separate image file is required.
+
+    const appIconData = "data:image/webp;base64," + [
+      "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"
+    ].join("");
+
+    // Use the embedded icon for both app images and the browser tab favicon.
+    document.querySelectorAll(".embedded-app-icon").forEach((image) => {
+      image.src = appIconData;
+    });
+
+    document.getElementById("app-favicon").href = appIconData;
+  </script>
+
 </body>
 </html>
